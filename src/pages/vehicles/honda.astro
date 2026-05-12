@@ -1,0 +1,91 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import BookingCTA from "~/components/BookingCTA.astro";
+import ReviewsBlock from "~/components/ReviewsBlock.astro";
+import HoursAndDirections from "~/components/HoursAndDirections.astro";
+import { site } from "~/config/site";
+
+// NOTE: Refine headlines + hero copy to mirror the actual Honda Google Ads ad copy
+// once Susanna at KUKUI sends it. Quality Score lift is the real lever here.
+---
+
+<BaseLayout
+  title="Honda Repair in Rockville, MD"
+  description="Honda repair, maintenance, and diagnostics in Rockville. ASE-certified techs, factory scan tools, 12,000-mile / 1-year warranty. Honest pricing. Schedule today."
+>
+  <section class="bg-maaw-white">
+    <div class="mx-auto max-w-6xl px-4 py-16 md:py-24">
+      <p class="font-display text-sm font-medium uppercase tracking-widest text-maaw-red">
+        Honda Repair • Rockville, MD
+      </p>
+      <h1 class="font-display mt-3 text-4xl font-bold uppercase tracking-wide md:text-5xl">
+        Honda Service That Costs Less Than the Dealer — and Lasts Longer
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed">
+        From the original CR-V you've owned for a decade to a brand-new Civic, our ASE-certified
+        technicians handle every Honda the dealer does — and back the work with a {site.warranty.toLowerCase()}.
+      </p>
+      <div class="mt-8">
+        <BookingCTA />
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-maaw-gray-200 bg-maaw-gray-100">
+    <div class="mx-auto max-w-6xl px-4 py-12">
+      <h2 class="font-display text-2xl font-bold uppercase tracking-wide">Common Honda Service We Do Every Week</h2>
+      <ul class="mt-6 grid gap-3 text-base md:grid-cols-2">
+        <li class="border-l-4 border-maaw-red pl-4">Timing belt replacement (V6 Accord, Pilot, Odyssey)</li>
+        <li class="border-l-4 border-maaw-red pl-4">CVT fluid service (Civic, Accord, CR-V, HR-V)</li>
+        <li class="border-l-4 border-maaw-red pl-4">VTC actuator repair on K-series engines</li>
+        <li class="border-l-4 border-maaw-red pl-4">Power steering rack service</li>
+        <li class="border-l-4 border-maaw-red pl-4">A/C compressor + condenser replacement</li>
+        <li class="border-l-4 border-maaw-red pl-4">Brake pads, rotors, fluid flush</li>
+        <li class="border-l-4 border-maaw-red pl-4">Front + rear suspension components</li>
+        <li class="border-l-4 border-maaw-red pl-4">Maryland State Inspection</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-maaw-white">
+    <div class="mx-auto max-w-6xl px-4 py-16">
+      <h2 class="font-display text-3xl font-bold uppercase tracking-wide">Why bring your Honda here</h2>
+      <div class="mt-8 grid gap-8 md:grid-cols-3">
+        <div>
+          <h3 class="font-display text-lg font-bold uppercase tracking-wide text-maaw-red">Factory-grade tools</h3>
+          <p class="mt-2 text-base leading-relaxed">
+            We run OEM-level scan tools that read what the Honda dealer reads — same codes,
+            same procedures, same calibration steps.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-display text-lg font-bold uppercase tracking-wide text-maaw-red">{site.warranty}</h3>
+          <p class="mt-2 text-base leading-relaxed">
+            Standard on every repair. If something fails inside the warranty window, we make it right —
+            no second invoice.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-display text-lg font-bold uppercase tracking-wide text-maaw-red">No upsells</h3>
+          <p class="mt-2 text-base leading-relaxed">
+            We tell you what's actually wrong, what can wait, and what's optional. The 30-year referral
+            base wasn't built on padded estimates.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ReviewsBlock />
+
+  <HoursAndDirections />
+
+  <section class="bg-maaw-white">
+    <div class="mx-auto max-w-3xl px-4 py-16 text-center">
+      <h2 class="font-display text-3xl font-bold uppercase tracking-wide">Ready to schedule your Honda?</h2>
+      <div class="mt-8 flex justify-center">
+        <BookingCTA />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

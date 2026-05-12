@@ -1,0 +1,57 @@
+/*
+ * MAAW global stylesheet
+ *
+ * Brand tokens are defined here per the v2.0 Brand Standard (LOCKED, May 2026).
+ * Source: /Users/davidcaceres/Downloads/MAAW_Brand_Standard_v2.pdf
+ *
+ * DO NOT add colors outside this palette.
+ * DO NOT add Orbitron weights outside 500 and 700.
+ * Retired colors (#500000, #2C2C2C, #C9A84C) must never appear anywhere.
+ */
+
+@import "tailwindcss";
+
+@theme {
+  /* === MAAW v2.0 palette — 4 colors only === */
+  --color-maaw-red: #c00000;
+  --color-maaw-red-hot: #d10a0a;
+  --color-maaw-black: #000000;
+  --color-maaw-white: #ffffff;
+  --color-maaw-gray-100: #e5e7eb;
+  --color-maaw-gray-200: #d9d9d9;
+
+  /* === Typography ===
+   * Orbitron 500/700 only for headlines.
+   * Inter 400/500/600/700 for body. */
+  --font-display: "Orbitron", "Russo One", "Oswald", sans-serif;
+  --font-body: "Inter", "Roboto", system-ui, sans-serif;
+}
+
+/* Self-host the exact approved font weights. No other weights are imported. */
+@import "@fontsource/orbitron/500.css";
+@import "@fontsource/orbitron/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+
+/* Body defaults */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-maaw-black);
+  background: var(--color-maaw-white);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Display type uses Orbitron — 500 or 700 ONLY. Uppercase preferred for headlines. */
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}

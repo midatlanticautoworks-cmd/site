@@ -1,0 +1,126 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import BookingCTA from "~/components/BookingCTA.astro";
+import ReviewsBlock from "~/components/ReviewsBlock.astro";
+import HoursAndDirections from "~/components/HoursAndDirections.astro";
+import { site } from "~/config/site";
+---
+
+<BaseLayout
+  title={site.name}
+  description={`${site.name} — ASE-certified mechanical and auto-body shop in Rockville, MD. Family-owned since ${site.established}. ${site.reviewCount}+ five-star reviews. ${site.warranty}.`}
+>
+  {/* Hero — placeholder. Real copy + photo land in the dedicated build pass. */}
+  <section class="bg-maaw-white">
+    <div class="mx-auto max-w-6xl px-4 py-16 md:py-24">
+      <p class="font-display text-sm font-medium uppercase tracking-widest text-maaw-red">
+        Established {site.established} • Rockville, MD
+      </p>
+      <h1 class="font-display mt-3 text-4xl font-bold uppercase tracking-wide md:text-6xl">
+        {site.tagline}
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-maaw-black">
+        {site.voice} {site.name} has served the Rockville community for {new Date().getFullYear() - site.established} years
+        with ASE-certified mechanical repair, diagnostics, and preventive care. From routine maintenance to complex
+        transmission work, our family-owned shop delivers the kind of detail-oriented service that keeps customers
+        coming back.
+      </p>
+      <div class="mt-8">
+        <BookingCTA />
+      </div>
+    </div>
+  </section>
+
+  {/* Trust strip */}
+  <section class="border-y border-maaw-gray-200 bg-maaw-gray-100">
+    <div class="mx-auto grid max-w-6xl gap-6 px-4 py-8 text-center md:grid-cols-4">
+      <div>
+        <p class="font-display text-3xl font-bold">{new Date().getFullYear() - site.established}+</p>
+        <p class="mt-1 text-sm uppercase tracking-wide">Years in Rockville</p>
+      </div>
+      <div>
+        <p class="font-display text-3xl font-bold">{site.reviewCount}+</p>
+        <p class="mt-1 text-sm uppercase tracking-wide">Five-Star Reviews</p>
+      </div>
+      <div>
+        <p class="font-display text-3xl font-bold">ASE</p>
+        <p class="mt-1 text-sm uppercase tracking-wide">Certified Technicians</p>
+      </div>
+      <div>
+        <p class="font-display text-3xl font-bold">12K / 1yr</p>
+        <p class="mt-1 text-sm uppercase tracking-wide">Warranty on Repairs</p>
+      </div>
+    </div>
+  </section>
+
+  {/* Top services entry points */}
+  <section class="bg-maaw-white">
+    <div class="mx-auto max-w-6xl px-4 py-16">
+      <p class="font-display text-sm font-medium uppercase tracking-widest text-maaw-red">What we do</p>
+      <h2 class="font-display mt-3 text-3xl font-bold uppercase tracking-wide md:text-4xl">
+        Mechanical, diagnostic, and auto-body work — all under one roof
+      </h2>
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        {[
+          { href: "/services/general-repair", title: "General Repair & Diagnostics", body: "Drivability issues, check-engine lights, weird noises — we find the cause, not just the code." },
+          { href: "/services/brakes", title: "Brakes & Suspension", body: "Pads, rotors, fluid flush, alignment, struts. Inspection on every visit." },
+          { href: "/services/transmission", title: "Transmission Service", body: "From routine fluid service to full rebuilds. Manual, automatic, CVT." },
+        ].map((s) => (
+          <a href={s.href} class="group flex flex-col border border-maaw-gray-200 bg-maaw-white p-6 hover:border-maaw-red">
+            <h3 class="font-display text-xl font-bold uppercase tracking-wide group-hover:text-maaw-red">{s.title}</h3>
+            <p class="mt-3 flex-1 text-base leading-relaxed">{s.body}</p>
+            <span class="font-display mt-4 text-sm font-bold uppercase tracking-wide text-maaw-red">Learn more →</span>
+          </a>
+        ))}
+      </div>
+      <p class="mt-8">
+        <a href="/services" class="font-display text-sm font-bold uppercase tracking-wide text-maaw-red hover:underline">
+          See every service →
+        </a>
+      </p>
+    </div>
+  </section>
+
+  {/* Featured vehicles */}
+  <section class="border-t border-maaw-gray-200 bg-maaw-gray-100">
+    <div class="mx-auto max-w-6xl px-4 py-16">
+      <p class="font-display text-sm font-medium uppercase tracking-widest text-maaw-red">Vehicles we service</p>
+      <h2 class="font-display mt-3 text-3xl font-bold uppercase tracking-wide md:text-4xl">
+        Domestic, European, import, exotic
+      </h2>
+      <div class="mt-10 grid gap-3 md:grid-cols-3 lg:grid-cols-6">
+        {[
+          { slug: "honda", name: "Honda" },
+          { slug: "mercedes-benz", name: "Mercedes-Benz" },
+          { slug: "hyundai", name: "Hyundai" },
+          { slug: "toyota", name: "Toyota" },
+          { slug: "bmw", name: "BMW" },
+          { slug: "subaru", name: "Subaru" },
+        ].map((v) => (
+          <a href={`/vehicles/${v.slug}`} class="font-display flex items-center justify-center border-2 border-maaw-black bg-maaw-white px-4 py-5 text-base font-bold uppercase tracking-wide hover:bg-maaw-black hover:text-maaw-white">
+            {v.name}
+          </a>
+        ))}
+      </div>
+      <p class="mt-8">
+        <a href="/vehicles" class="font-display text-sm font-bold uppercase tracking-wide text-maaw-red hover:underline">
+          See every make we service →
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <ReviewsBlock variant="full" />
+
+  <HoursAndDirections />
+
+  <section class="bg-maaw-white">
+    <div class="mx-auto max-w-3xl px-4 py-16 text-center">
+      <h2 class="font-display text-3xl font-bold uppercase tracking-wide">Ready to schedule?</h2>
+      <p class="mt-4 text-lg">Tap the phone or send a request — we confirm same day.</p>
+      <div class="mt-8 flex justify-center">
+        <BookingCTA />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

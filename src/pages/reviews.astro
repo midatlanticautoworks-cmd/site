@@ -1,0 +1,62 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import BookingCTA from "~/components/BookingCTA.astro";
+import ReviewsBlock from "~/components/ReviewsBlock.astro";
+import { site } from "~/config/site";
+---
+
+<BaseLayout
+  title="Reviews"
+  description={`${site.reviewCount}+ five-star reviews from Rockville-area customers. Read what they say about ${site.name}.`}
+>
+  <section class="bg-maaw-white">
+    <div class="mx-auto max-w-3xl px-4 py-16 text-center">
+      <p class="font-display text-sm font-medium uppercase tracking-widest text-maaw-red">
+        Reviews
+      </p>
+      <h1 class="font-display mt-3 text-4xl font-bold uppercase tracking-wide md:text-5xl">
+        What customers say
+      </h1>
+      <p class="mt-4 text-lg">
+        We've earned {site.reviewCount}+ five-star reviews across Google, Yelp, and Facebook by doing the
+        same thing every day for {new Date().getFullYear() - site.established} years: telling people the truth
+        about their car, doing the work right, and standing behind it with our {site.warranty.toLowerCase()}.
+      </p>
+    </div>
+  </section>
+
+  <ReviewsBlock variant="full" />
+
+  <section class="bg-maaw-white">
+    <div class="mx-auto max-w-3xl px-4 py-16 text-center">
+      <h2 class="font-display text-3xl font-bold uppercase tracking-wide">Worked with us before?</h2>
+      <p class="mt-4 text-lg">A two-minute review on Google or Yelp helps your neighbors find an honest shop.</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a
+          href={site.social.yelp}
+          rel="noopener"
+          class="font-display inline-flex items-center justify-center bg-maaw-red px-5 py-3 text-sm font-bold uppercase tracking-wide text-maaw-white hover:bg-maaw-red-hot"
+        >
+          Leave a Yelp review
+        </a>
+        <a
+          href={site.social.facebook}
+          rel="noopener"
+          class="font-display inline-flex items-center justify-center border-2 border-maaw-black px-5 py-3 text-sm font-bold uppercase tracking-wide hover:bg-maaw-black hover:text-maaw-white"
+        >
+          Leave a Facebook review
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-maaw-gray-100">
+    <div class="mx-auto max-w-3xl px-4 py-16 text-center">
+      <h2 class="font-display text-3xl font-bold uppercase tracking-wide">First time?</h2>
+      <p class="mt-4 text-lg">Schedule an appointment — see why people stay.</p>
+      <div class="mt-8 flex justify-center">
+        <BookingCTA />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,166 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "redirects": [
+    {
+      "source": "/our-services/transmission-flush",
+      "destination": "/services/transmission-flush",
+      "permanent": true
+    },
+    {
+      "source": "/our-services/brake-flush",
+      "destination": "/services/brake-flush",
+      "permanent": true
+    },
+    {
+      "source": "/our-services/:slug*",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/services/transmission-rebuild",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/services/transmission-replacement",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/coupons",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/opt-in",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/image-credits",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/insurance-services",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/directions",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/our-services",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/about",
+      "permanent": false
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/leave-a-review",
+      "destination": "/reviews",
+      "permanent": true
+    },
+    {
+      "source": "/write-a-review",
+      "destination": "/reviews",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/mercedes",
+      "destination": "/vehicles/mercedes-benz",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/saab",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/hummer",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/geo",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/eagle",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/plymouth",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/mercury",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/scion",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/daewoo",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/smart",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/saturn",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/pontiac",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/oldsmobile",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/isuzu",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/suzuki",
+      "destination": "/vehicles",
+      "permanent": true
+    }
+  ]
+}

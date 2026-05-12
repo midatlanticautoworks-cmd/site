@@ -1,0 +1,120 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import HoursAndDirections from "~/components/HoursAndDirections.astro";
+import { site } from "~/config/site";
+---
+
+<BaseLayout
+  title="Contact"
+  description={`Schedule service at ${site.name} in Rockville, MD. Call ${site.phone} or send an appointment request.`}
+>
+  <section class="bg-maaw-white">
+    <div class="mx-auto max-w-3xl px-4 py-16">
+      <h1 class="font-display text-4xl font-bold uppercase tracking-wide md:text-5xl">
+        Schedule Service
+      </h1>
+      <p class="mt-4 text-lg leading-relaxed">
+        Fastest way to reach the shop is the phone — we answer in person during business hours.
+        For non-urgent requests, send a note below and we'll respond within one business day.
+      </p>
+
+      {/* Contact form. Action is a placeholder — will point to a Vercel Function (or
+          KUKUI booking embed) once the booking decision lands in Phase 4. */}
+      <form
+        action="/api/contact"
+        method="POST"
+        class="mt-10 grid gap-5"
+      >
+        <div class="grid gap-2">
+          <label for="name" class="font-display text-sm font-bold uppercase tracking-wide">Name</label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            required
+            autocomplete="name"
+            class="border border-maaw-gray-200 bg-maaw-white px-4 py-3 text-base focus:border-maaw-red focus:outline-none focus:ring-1 focus:ring-maaw-red"
+          />
+        </div>
+
+        <div class="grid gap-2 md:grid-cols-2">
+          <div class="grid gap-2">
+            <label for="phone" class="font-display text-sm font-bold uppercase tracking-wide">Phone</label>
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              required
+              autocomplete="tel"
+              class="border border-maaw-gray-200 bg-maaw-white px-4 py-3 text-base focus:border-maaw-red focus:outline-none focus:ring-1 focus:ring-maaw-red"
+            />
+          </div>
+          <div class="grid gap-2">
+            <label for="email" class="font-display text-sm font-bold uppercase tracking-wide">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              class="border border-maaw-gray-200 bg-maaw-white px-4 py-3 text-base focus:border-maaw-red focus:outline-none focus:ring-1 focus:ring-maaw-red"
+            />
+          </div>
+        </div>
+
+        <div class="grid gap-2 md:grid-cols-2">
+          <div class="grid gap-2">
+            <label for="vehicle" class="font-display text-sm font-bold uppercase tracking-wide">Vehicle (Year/Make/Model)</label>
+            <input
+              id="vehicle"
+              name="vehicle"
+              type="text"
+              placeholder="2018 Honda Accord"
+              class="border border-maaw-gray-200 bg-maaw-white px-4 py-3 text-base focus:border-maaw-red focus:outline-none focus:ring-1 focus:ring-maaw-red"
+            />
+          </div>
+          <div class="grid gap-2">
+            <label for="service" class="font-display text-sm font-bold uppercase tracking-wide">Service Needed</label>
+            <select
+              id="service"
+              name="service"
+              class="border border-maaw-gray-200 bg-maaw-white px-4 py-3 text-base focus:border-maaw-red focus:outline-none focus:ring-1 focus:ring-maaw-red"
+            >
+              <option value="">Select…</option>
+              <option>Oil change / maintenance</option>
+              <option>Brakes</option>
+              <option>Check engine light / diagnostics</option>
+              <option>Alignment</option>
+              <option>Transmission</option>
+              <option>State inspection</option>
+              <option>Auto body / collision</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid gap-2">
+          <label for="notes" class="font-display text-sm font-bold uppercase tracking-wide">What's going on?</label>
+          <textarea
+            id="notes"
+            name="notes"
+            rows="5"
+            class="border border-maaw-gray-200 bg-maaw-white px-4 py-3 text-base focus:border-maaw-red focus:outline-none focus:ring-1 focus:ring-maaw-red"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="font-display inline-flex items-center justify-center bg-maaw-red px-6 py-4 text-base font-bold uppercase tracking-wide text-maaw-white hover:bg-maaw-red-hot"
+        >
+          Request Appointment
+        </button>
+
+        <p class="text-sm text-maaw-black/70">
+          Or call <a href={`tel:${site.phoneTel}`} class="font-bold underline hover:text-maaw-red">{site.phone}</a> — typical response in under five minutes during business hours.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <HoursAndDirections />
+</BaseLayout>

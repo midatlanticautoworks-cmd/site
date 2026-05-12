@@ -1,0 +1,53 @@
+---
+import "~/styles/global.css";
+import { site } from "~/config/site";
+import Header from "~/components/Header.astro";
+import Footer from "~/components/Footer.astro";
+import LocalBusinessSchema from "~/components/LocalBusinessSchema.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+  canonical?: string;
+}
+
+const { title, description, canonical } = Astro.props;
+const fullTitle = title === site.name ? site.name : `${title} | ${site.name}`;
+const desc = description ??
+  "ASE-certified mechanical and auto-body shop in Rockville, MD. Family-owned since 1995. 12,000-mile / 1-year warranty.";
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    {/* Preserve the Google Search Console verification through the cutover */}
+    <meta name="google-site-verification" content={site.gscVerificationToken} />
+
+    {/* Open Graph / Twitter */}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {/* Favicon — placeholder until brand asset is added */}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <LocalBusinessSchema />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <Header />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

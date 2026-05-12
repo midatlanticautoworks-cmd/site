@@ -1,0 +1,45 @@
+---
+/**
+ * BookingCTA — the primary conversion component on every page.
+ *
+ * Abstracted so we can swap implementations (KUKUI embed iframe, TekMetric widget,
+ * or form+phone fallback) without touching every page that uses it.
+ *
+ * Until we have a KUKUI embed URL, this renders a prominent tap-to-call button
+ * plus a "Request appointment" link to the contact form. Both must work on mobile.
+ */
+import { site } from "~/config/site";
+
+interface Props {
+  variant?: "primary" | "compact";
+  className?: string;
+}
+
+const { variant = "primary", className = "" } = Astro.props;
+---
+
+{
+  variant === "primary" ? (
+    <div class={`flex flex-col gap-3 sm:flex-row sm:items-center ${className}`}>
+      <a
+        href={`tel:${site.phoneTel}`}
+        class="font-display inline-flex items-center justify-center bg-maaw-red px-6 py-4 text-base font-bold uppercase tracking-wide text-maaw-white hover:bg-maaw-red-hot transition-colors"
+      >
+        Call {site.phone}
+      </a>
+      <a
+        href="/contact"
+        class="font-display inline-flex items-center justify-center border-2 border-maaw-black px-6 py-4 text-base font-bold uppercase tracking-wide text-maaw-black hover:bg-maaw-black hover:text-maaw-white transition-colors"
+      >
+        Request Appointment
+      </a>
+    </div>
+  ) : (
+    <a
+      href={`tel:${site.phoneTel}`}
+      class={`font-display inline-flex items-center justify-center bg-maaw-red px-4 py-2 text-sm font-bold uppercase tracking-wide text-maaw-white hover:bg-maaw-red-hot transition-colors ${className}`}
+    >
+      Call {site.phone}
+    </a>
+  )
+}

@@ -1,0 +1,34 @@
+---
+import { Image } from "astro:assets";
+import { site } from "~/config/site";
+import BookingCTA from "./BookingCTA.astro";
+import maawLogo from "~/assets/brand/maaw-logo.png";
+---
+
+<header class="sticky top-0 z-50 bg-maaw-black text-maaw-white">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+    <a href="/" class="flex items-center gap-3" aria-label={site.name}>
+      {/*
+        Official logo per brand standard v2.0.
+        Minimum on screen is 80px tall (locked rule). DO NOT recolor or modify.
+      */}
+      <Image
+        src={maawLogo}
+        alt={`${site.name} — established ${site.established}`}
+        width={80}
+        height={80}
+        loading="eager"
+        class="h-20 w-20"
+      />
+      <span class="sr-only">{site.name}</span>
+    </a>
+    <nav class="hidden gap-6 md:flex" aria-label="Primary">
+      <a href="/services" class="font-display text-sm font-medium uppercase tracking-wide hover:text-maaw-red">Services</a>
+      <a href="/vehicles" class="font-display text-sm font-medium uppercase tracking-wide hover:text-maaw-red">Vehicles</a>
+      <a href="/about" class="font-display text-sm font-medium uppercase tracking-wide hover:text-maaw-red">About</a>
+      <a href="/reviews" class="font-display text-sm font-medium uppercase tracking-wide hover:text-maaw-red">Reviews</a>
+      <a href="/contact" class="font-display text-sm font-medium uppercase tracking-wide hover:text-maaw-red">Contact</a>
+    </nav>
+    <BookingCTA variant="compact" />
+  </div>
+</header>

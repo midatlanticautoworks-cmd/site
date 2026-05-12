@@ -1,0 +1,81 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import BookingCTA from "~/components/BookingCTA.astro";
+import ReviewsBlock from "~/components/ReviewsBlock.astro";
+import HoursAndDirections from "~/components/HoursAndDirections.astro";
+import { site } from "~/config/site";
+---
+
+<BaseLayout
+  title="Brake Fluid Flush in Rockville, MD"
+  description={`Brake fluid absorbs water over time, reducing stopping power and corroding internal brake components. Brake flush service at ${site.name}.`}
+>
+  <section class="bg-maaw-white">
+    <div class="mx-auto max-w-6xl px-4 py-16 md:py-24">
+      <p class="font-display text-sm font-medium uppercase tracking-widest text-maaw-red">
+        Brake Fluid Flush
+      </p>
+      <h1 class="font-display mt-3 text-4xl font-bold uppercase tracking-wide md:text-5xl">
+        Your brake fluid pulls in water. Then it stops working.
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed">
+        Brake fluid is hygroscopic — it absorbs moisture out of the air over time. Once moisture is
+        in the system, your brakes get spongy, your stopping distance gets longer, and your calipers
+        and ABS module start to corrode from the inside. Most manufacturers call for a flush every
+        two to three years. Most cars never get one.
+      </p>
+      <div class="mt-8">
+        <BookingCTA />
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-maaw-gray-200 bg-maaw-gray-100">
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-16 md:grid-cols-2">
+      <div>
+        <h2 class="font-display text-2xl font-bold uppercase tracking-wide">What a flush does</h2>
+        <p class="mt-4 text-base leading-relaxed">
+          We pressure-bleed every wheel and the master cylinder, replacing the contaminated fluid
+          with fresh fluid that meets your vehicle's spec (DOT 3, DOT 4, or DOT 5.1). The result:
+          firm pedal, full stopping power, and no internal corrosion eating your ABS module from the
+          inside out.
+        </p>
+      </div>
+      <div>
+        <h2 class="font-display text-2xl font-bold uppercase tracking-wide">When to bundle it with a brake job</h2>
+        <p class="mt-4 text-base leading-relaxed">
+          If you're already replacing pads and rotors, the marginal cost of flushing is small and the
+          system is already opened up. We bundle the flush at a discount when it's done at the same
+          appointment.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-maaw-white">
+    <div class="mx-auto max-w-6xl px-4 py-16">
+      <h2 class="font-display text-3xl font-bold uppercase tracking-wide">Signs you're overdue</h2>
+      <ul class="mt-6 grid gap-3 text-base md:grid-cols-2">
+        <li class="border-l-4 border-maaw-red pl-4">Spongy or low brake pedal</li>
+        <li class="border-l-4 border-maaw-red pl-4">Stopping distance feels longer than it used to</li>
+        <li class="border-l-4 border-maaw-red pl-4">Brake fluid is dark amber or brown (should be light gold)</li>
+        <li class="border-l-4 border-maaw-red pl-4">ABS warning light intermittent</li>
+        <li class="border-l-4 border-maaw-red pl-4">Over two years since the last flush</li>
+        <li class="border-l-4 border-maaw-red pl-4">No record of one ever being done</li>
+      </ul>
+    </div>
+  </section>
+
+  <ReviewsBlock />
+
+  <HoursAndDirections />
+
+  <section class="bg-maaw-white">
+    <div class="mx-auto max-w-3xl px-4 py-16 text-center">
+      <h2 class="font-display text-3xl font-bold uppercase tracking-wide">Schedule a brake fluid flush</h2>
+      <div class="mt-8 flex justify-center">
+        <BookingCTA />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

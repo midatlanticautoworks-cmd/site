@@ -1,0 +1,90 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import BookingCTA from "~/components/BookingCTA.astro";
+import ReviewsBlock from "~/components/ReviewsBlock.astro";
+import HoursAndDirections from "~/components/HoursAndDirections.astro";
+import { site } from "~/config/site";
+
+// NOTE: Refine to mirror Mercedes-Benz Google Ads copy when Susanna sends it.
+---
+
+<BaseLayout
+  title="Mercedes-Benz Repair in Rockville, MD"
+  description="Independent Mercedes-Benz repair in Rockville. Factory-trained on MB diagnostics, OEM parts available, ADAS calibration in-house, 12,000-mile / 1-year warranty."
+>
+  <section class="bg-maaw-white">
+    <div class="mx-auto max-w-6xl px-4 py-16 md:py-24">
+      <p class="font-display text-sm font-medium uppercase tracking-widest text-maaw-red">
+        Mercedes-Benz Repair • Rockville, MD
+      </p>
+      <h1 class="font-display mt-3 text-4xl font-bold uppercase tracking-wide md:text-5xl">
+        Independent Mercedes-Benz Service — Dealer-Grade Tools, Half the Bill
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed">
+        From a W205 C-Class to an X167 GLS, our techs run the same Xentry-grade diagnostics the dealer
+        uses, fit OEM or OE-equivalent parts, and back every repair with our {site.warranty.toLowerCase()}.
+      </p>
+      <div class="mt-8">
+        <BookingCTA />
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-maaw-gray-200 bg-maaw-gray-100">
+    <div class="mx-auto max-w-6xl px-4 py-12">
+      <h2 class="font-display text-2xl font-bold uppercase tracking-wide">What we work on weekly</h2>
+      <ul class="mt-6 grid gap-3 text-base md:grid-cols-2">
+        <li class="border-l-4 border-maaw-red pl-4">A-service and B-service (Mercedes maintenance schedule)</li>
+        <li class="border-l-4 border-maaw-red pl-4">Air suspension (Airmatic) compressors and valve blocks</li>
+        <li class="border-l-4 border-maaw-red pl-4">7G-Tronic / 9G-Tronic transmission service and conductor plates</li>
+        <li class="border-l-4 border-maaw-red pl-4">Balance shaft and timing chain repair on M272/M273</li>
+        <li class="border-l-4 border-maaw-red pl-4">Common SBC and ABS module diagnosis</li>
+        <li class="border-l-4 border-maaw-red pl-4">Electronic system faults — SAM, EZS, instrument cluster</li>
+        <li class="border-l-4 border-maaw-red pl-4">Brakes, rotors, brake fluid flush</li>
+        <li class="border-l-4 border-maaw-red pl-4">ADAS calibration (Autel IA900AST in-house)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-maaw-white">
+    <div class="mx-auto max-w-6xl px-4 py-16">
+      <h2 class="font-display text-3xl font-bold uppercase tracking-wide">Why an independent shop matters for Mercedes</h2>
+      <div class="mt-8 grid gap-8 md:grid-cols-3">
+        <div>
+          <h3 class="font-display text-lg font-bold uppercase tracking-wide text-maaw-red">Real diagnostic depth</h3>
+          <p class="mt-2 text-base leading-relaxed">
+            We don't just read a generic OBD-II scanner. We pull control-unit data the same way the dealer
+            does, so the fix matches the cause.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-display text-lg font-bold uppercase tracking-wide text-maaw-red">OEM parts when it matters</h3>
+          <p class="mt-2 text-base leading-relaxed">
+            Sensors, modules, suspension — when "OE-equivalent" isn't actually equivalent, we say so and
+            fit Mercedes-spec parts.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-display text-lg font-bold uppercase tracking-wide text-maaw-red">ADAS calibrated in-house</h3>
+          <p class="mt-2 text-base leading-relaxed">
+            Autel IA900AST on site. After windshield, alignment, or collision work, we calibrate the
+            cameras and radar here — no second appointment elsewhere.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ReviewsBlock />
+
+  <HoursAndDirections />
+
+  <section class="bg-maaw-white">
+    <div class="mx-auto max-w-3xl px-4 py-16 text-center">
+      <h2 class="font-display text-3xl font-bold uppercase tracking-wide">Ready to schedule?</h2>
+      <div class="mt-8 flex justify-center">
+        <BookingCTA />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

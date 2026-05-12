@@ -1,0 +1,81 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import BookingCTA from "~/components/BookingCTA.astro";
+import { site } from "~/config/site";
+
+// Featured makes — these get custom landing pages because they're high-leverage
+// (Honda/MB/Hyundai = paid traffic + Quality Score lift; the rest are common DC-area makes).
+const featured = [
+  { slug: "honda", name: "Honda" },
+  { slug: "mercedes-benz", name: "Mercedes-Benz" },
+  { slug: "hyundai", name: "Hyundai" },
+  { slug: "toyota", name: "Toyota" },
+  { slug: "bmw", name: "BMW" },
+  { slug: "subaru", name: "Subaru" },
+  { slug: "audi", name: "Audi" },
+  { slug: "lexus", name: "Lexus" },
+  { slug: "ford", name: "Ford" },
+  { slug: "acura", name: "Acura" },
+  { slug: "volkswagen", name: "Volkswagen" },
+  { slug: "mazda", name: "Mazda" },
+];
+
+const otherMakes = [
+  "Nissan", "Infiniti", "Chevrolet", "GMC", "Jeep", "Dodge", "Ram", "Chrysler",
+  "Cadillac", "Lincoln", "Buick", "Mini", "Volvo", "Land Rover", "Jaguar",
+  "Porsche", "Tesla", "Genesis", "Kia", "Mitsubishi", "Fiat", "Alfa Romeo",
+];
+---
+
+<BaseLayout
+  title="Vehicles We Service"
+  description={`${site.name} works on domestic, European, import, and exotic vehicles. Honda, Mercedes-Benz, Hyundai, BMW, Toyota, Subaru, Audi, Lexus, Ford, and more.`}
+>
+  <section class="bg-maaw-white">
+    <div class="mx-auto max-w-6xl px-4 py-16">
+      <p class="font-display text-sm font-medium uppercase tracking-widest text-maaw-red">
+        Vehicles
+      </p>
+      <h1 class="font-display mt-3 text-4xl font-bold uppercase tracking-wide md:text-5xl">
+        We work on what's in your driveway
+      </h1>
+      <p class="mt-4 max-w-2xl text-lg">
+        Domestic, European, import, exotic. Our techs hold ASE certifications across multiple specialties
+        and run factory-grade scan tools so we can read codes the dealer reads.
+      </p>
+
+      <div class="mt-12">
+        <h2 class="font-display text-sm font-bold uppercase tracking-widest text-maaw-red">Featured</h2>
+        <div class="mt-4 grid gap-4 md:grid-cols-3 lg:grid-cols-4">
+          {featured.map((v) => (
+            <a
+              href={`/vehicles/${v.slug}`}
+              class="font-display flex items-center justify-center border-2 border-maaw-black bg-maaw-white px-4 py-6 text-base font-bold uppercase tracking-wide hover:bg-maaw-black hover:text-maaw-white"
+            >
+              {v.name}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="mt-12">
+        <h2 class="font-display text-sm font-bold uppercase tracking-widest text-maaw-red">Also Serviced</h2>
+        <p class="mt-4 text-base leading-relaxed">
+          {otherMakes.join(" • ")}
+        </p>
+        <p class="mt-4 text-sm">
+          Don't see your make? Call <a href={`tel:${site.phoneTel}`} class="font-bold underline hover:text-maaw-red">{site.phone}</a> — odds are we work on it.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-maaw-gray-100">
+    <div class="mx-auto max-w-3xl px-4 py-16 text-center">
+      <h2 class="font-display text-3xl font-bold uppercase tracking-wide">Schedule service for your vehicle</h2>
+      <div class="mt-8 flex justify-center">
+        <BookingCTA />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,72 @@
+---
+import { site } from "~/config/site";
+
+const days = [
+  { key: "monday", label: "Monday" },
+  { key: "tuesday", label: "Tuesday" },
+  { key: "wednesday", label: "Wednesday" },
+  { key: "thursday", label: "Thursday" },
+  { key: "friday", label: "Friday" },
+  { key: "saturday", label: "Saturday" },
+  { key: "sunday", label: "Sunday" },
+] as const;
+
+function formatTime(hhmm: string): string {
+  const [h, m] = hhmm.split(":").map(Number);
+  const period = h >= 12 ? "PM" : "AM";
+  const displayH = h === 0 ? 12 : h > 12 ? h - 12 : h;
+  return m === 0 ? `${displayH} ${period}` : `${displayH}:${String(m).padStart(2, "0")} ${period}`;
+}
+
+const mapsQuery = encodeURIComponent(
+  `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}`,
+);
+const mapsHref = `https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}`;
+---
+
+<section class="bg-maaw-white">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-16 md:grid-cols-2">
+    <div>
+      <h2 class="font-display text-3xl font-bold uppercase tracking-wide">Hours</h2>
+      <dl class="mt-6 divide-y divide-maaw-gray-200 border-y border-maaw-gray-200">
+        {days.map(({ key, label }) => {
+          const hours = site.hours[key as keyof typeof site.hours];
+          return (
+            <div class="flex items-center justify-between py-3">
+              <dt class="font-medium">{label}</dt>
+              <dd class="text-right">
+                {hours === null
+                  ? "Closed"
+                  : `${formatTime((hours as { open: string; close: string }).open)} – ${formatTime((hours as { open: string; close: string }).close)}`}
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
+    </div>
+
+    <div>
+      <h2 class="font-display text-3xl font-bold uppercase tracking-wide">Directions</h2>
+      <address class="mt-6 not-italic text-lg leading-relaxed">
+        <strong>{site.name}</strong><br />
+        {site.address.street}<br />
+        {site.address.city}, {site.address.region} {site.address.postalCode}
+      </address>
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+        <a
+          href={mapsHref}
+          rel="noopener"
+          class="font-display inline-flex items-center justify-center bg-maaw-red px-5 py-3 text-sm font-bold uppercase tracking-wide text-maaw-white hover:bg-maaw-red-hot"
+        >
+          Get Directions
+        </a>
+        <a
+          href={`tel:${site.phoneTel}`}
+          class="font-display inline-flex items-center justify-center border-2 border-maaw-black px-5 py-3 text-sm font-bold uppercase tracking-wide text-maaw-black hover:bg-maaw-black hover:text-maaw-white"
+        >
+          Call {site.phone}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

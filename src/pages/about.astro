@@ -1,0 +1,75 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import BookingCTA from "~/components/BookingCTA.astro";
+import HoursAndDirections from "~/components/HoursAndDirections.astro";
+import { site } from "~/config/site";
+
+const yearsInBusiness = new Date().getFullYear() - site.established;
+---
+
+<BaseLayout
+  title="About Mid-Atlantic Auto Works"
+  description={`Family-owned ASE-certified mechanical and auto-body shop in Rockville, MD. ${yearsInBusiness} years serving the community. ${site.warranty}.`}
+>
+  <section class="bg-maaw-white">
+    <div class="mx-auto max-w-3xl px-4 py-16 md:py-24">
+      <p class="font-display text-sm font-medium uppercase tracking-widest text-maaw-red">
+        Established {site.established} • Rockville, MD
+      </p>
+      <h1 class="font-display mt-3 text-4xl font-bold uppercase tracking-wide md:text-5xl">
+        {site.voice}
+      </h1>
+
+      <div class="mt-8 space-y-5 text-lg leading-relaxed">
+        <p>
+          {site.name} has served the Rockville community for {yearsInBusiness} years with ASE-certified
+          mechanical repair, diagnostics, and preventive care. From routine maintenance to complex
+          transmission work, our family-owned shop delivers the kind of detail-oriented service that
+          keeps customers coming back.
+        </p>
+        <p>
+          We work on what's in your driveway — domestic, European, import, exotic. Honda, Toyota, and
+          Hyundai sit on the lift next to BMW, Mercedes-Benz, and Audi. Our techs are factory-trained
+          on the systems most dealers use, and we run an Autel IA900AST for ADAS calibration so you
+          don't have to send the car out twice.
+        </p>
+        <p>
+          What you get isn't a dealer-counter quote and a stranger working on your car. You get the
+          same shop your neighbor has used for fifteen years. {site.warranty} on the repair. A
+          straight answer on whether you actually need the work — and on what can wait.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-maaw-gray-200 bg-maaw-gray-100">
+    <div class="mx-auto grid max-w-6xl gap-6 px-4 py-12 md:grid-cols-3">
+      <div>
+        <h3 class="font-display text-xl font-bold uppercase tracking-wide">ASE Certified</h3>
+        <p class="mt-2 text-base">Every technician on the floor holds active ASE certification.</p>
+      </div>
+      <div>
+        <h3 class="font-display text-xl font-bold uppercase tracking-wide">{site.warranty}</h3>
+        <p class="mt-2 text-base">Standard on every repair. Not just on parts — on the work.</p>
+      </div>
+      <div>
+        <h3 class="font-display text-xl font-bold uppercase tracking-wide">ADAS Calibration In-House</h3>
+        <p class="mt-2 text-base">
+          Autel IA900AST on site. After a windshield, alignment, or collision, we calibrate here — no second appointment elsewhere.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <HoursAndDirections />
+
+  <section class="bg-maaw-white">
+    <div class="mx-auto max-w-3xl px-4 py-16 text-center">
+      <h2 class="font-display text-3xl font-bold uppercase tracking-wide">Ready to schedule?</h2>
+      <p class="mt-4 text-lg">Tap the phone or send a request — we'll confirm the appointment same day.</p>
+      <div class="mt-8 flex justify-center">
+        <BookingCTA />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

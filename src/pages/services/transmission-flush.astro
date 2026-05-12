@@ -1,0 +1,82 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import BookingCTA from "~/components/BookingCTA.astro";
+import ReviewsBlock from "~/components/ReviewsBlock.astro";
+import HoursAndDirections from "~/components/HoursAndDirections.astro";
+import { site } from "~/config/site";
+---
+
+<BaseLayout
+  title="Transmission Fluid Flush in Rockville, MD"
+  description={`Transmission fluid flush every 40,000–50,000 miles preserves your transmission and avoids costly rebuilds. ASE-certified service at ${site.name}.`}
+>
+  <section class="bg-maaw-white">
+    <div class="mx-auto max-w-6xl px-4 py-16 md:py-24">
+      <p class="font-display text-sm font-medium uppercase tracking-widest text-maaw-red">
+        Transmission Fluid Flush
+      </p>
+      <h1 class="font-display mt-3 text-4xl font-bold uppercase tracking-wide md:text-5xl">
+        The single cheapest thing you can do to avoid a transmission rebuild
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed">
+        Most manufacturers call for a transmission fluid service every 40,000 to 50,000 miles. The
+        ones that don't (and say "lifetime fluid") are the ones we see fail early. A flush takes about
+        an hour. A rebuild takes a week and costs more than your last vacation.
+      </p>
+      <div class="mt-8">
+        <BookingCTA />
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-maaw-gray-200 bg-maaw-gray-100">
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-16 md:grid-cols-2">
+      <div>
+        <h2 class="font-display text-2xl font-bold uppercase tracking-wide">Why fluid degrades</h2>
+        <p class="mt-4 text-base leading-relaxed">
+          Transmission fluid does three jobs at once: hydraulic pressure, lubrication, and cooling.
+          Heat and friction break down the additives over time. Once the fluid loses its film
+          strength, the clutches and bands wear faster — and the wear is permanent.
+        </p>
+      </div>
+      <div>
+        <h2 class="font-display text-2xl font-bold uppercase tracking-wide">How a flush works at MAAW</h2>
+        <ol class="mt-4 list-decimal space-y-2 pl-5 text-base leading-relaxed">
+          <li>Inspect the transmission pan, look for metal shavings or burnt fluid (signs of damage we'll flag before any service).</li>
+          <li>Connect a flush machine to the transmission cooler lines.</li>
+          <li>Cycle out the old fluid while metering in fresh fluid to the spec your manufacturer requires.</li>
+          <li>Replace the filter when accessible.</li>
+          <li>Verify fluid level on a level surface with the engine at operating temperature.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-maaw-white">
+    <div class="mx-auto max-w-6xl px-4 py-16">
+      <h2 class="font-display text-3xl font-bold uppercase tracking-wide">Signs you're overdue</h2>
+      <ul class="mt-6 grid gap-3 text-base md:grid-cols-2">
+        <li class="border-l-4 border-maaw-red pl-4">Slow or hard shifting between gears</li>
+        <li class="border-l-4 border-maaw-red pl-4">Slipping on acceleration</li>
+        <li class="border-l-4 border-maaw-red pl-4">Burnt smell from under the hood</li>
+        <li class="border-l-4 border-maaw-red pl-4">Dark brown or black fluid on the dipstick</li>
+        <li class="border-l-4 border-maaw-red pl-4">Over 50,000 miles since the last service</li>
+        <li class="border-l-4 border-maaw-red pl-4">Bought the car used and never serviced the transmission</li>
+      </ul>
+    </div>
+  </section>
+
+  <ReviewsBlock />
+
+  <HoursAndDirections />
+
+  <section class="bg-maaw-white">
+    <div class="mx-auto max-w-3xl px-4 py-16 text-center">
+      <h2 class="font-display text-3xl font-bold uppercase tracking-wide">Schedule a transmission flush</h2>
+      <p class="mt-4 text-lg">An hour in the bay. A decade off your transmission's wear curve.</p>
+      <div class="mt-8 flex justify-center">
+        <BookingCTA />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

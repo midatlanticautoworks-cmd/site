@@ -1,0 +1,89 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import BookingCTA from "~/components/BookingCTA.astro";
+import ReviewsBlock from "~/components/ReviewsBlock.astro";
+import HoursAndDirections from "~/components/HoursAndDirections.astro";
+import { site } from "~/config/site";
+
+// NOTE: Refine to mirror Hyundai Google Ads copy when Susanna sends it.
+---
+
+<BaseLayout
+  title="Hyundai Repair in Rockville, MD"
+  description="Hyundai repair, maintenance, and diagnostics in Rockville. ASE-certified techs, factory scan tools, 12,000-mile / 1-year warranty. Honest pricing."
+>
+  <section class="bg-maaw-white">
+    <div class="mx-auto max-w-6xl px-4 py-16 md:py-24">
+      <p class="font-display text-sm font-medium uppercase tracking-widest text-maaw-red">
+        Hyundai Repair • Rockville, MD
+      </p>
+      <h1 class="font-display mt-3 text-4xl font-bold uppercase tracking-wide md:text-5xl">
+        Hyundai Repair — Done Right, Backed By a Real Warranty
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed">
+        Sonata, Elantra, Tucson, Santa Fe, Palisade — we service every Hyundai in the lineup.
+        ASE-certified work, factory-grade diagnostics, {site.warranty.toLowerCase()} on the repair.
+      </p>
+      <div class="mt-8">
+        <BookingCTA />
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-maaw-gray-200 bg-maaw-gray-100">
+    <div class="mx-auto max-w-6xl px-4 py-12">
+      <h2 class="font-display text-2xl font-bold uppercase tracking-wide">Common Hyundai service we handle</h2>
+      <ul class="mt-6 grid gap-3 text-base md:grid-cols-2">
+        <li class="border-l-4 border-maaw-red pl-4">Theta II engine diagnosis (knock sensor, rod-bearing assessment)</li>
+        <li class="border-l-4 border-maaw-red pl-4">Catalytic converter replacement and emissions repair</li>
+        <li class="border-l-4 border-maaw-red pl-4">Transmission service — automatic and DCT</li>
+        <li class="border-l-4 border-maaw-red pl-4">Timing chain and tensioner replacement</li>
+        <li class="border-l-4 border-maaw-red pl-4">Suspension components, struts, control arms</li>
+        <li class="border-l-4 border-maaw-red pl-4">A/C diagnosis and recharge</li>
+        <li class="border-l-4 border-maaw-red pl-4">Brake pads, rotors, fluid flush</li>
+        <li class="border-l-4 border-maaw-red pl-4">Maryland State Inspection</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-maaw-white">
+    <div class="mx-auto max-w-6xl px-4 py-16">
+      <h2 class="font-display text-3xl font-bold uppercase tracking-wide">Why bring your Hyundai here</h2>
+      <div class="mt-8 grid gap-8 md:grid-cols-3">
+        <div>
+          <h3 class="font-display text-lg font-bold uppercase tracking-wide text-maaw-red">Factory-spec diagnostics</h3>
+          <p class="mt-2 text-base leading-relaxed">
+            We pull the same module data the Hyundai dealer pulls — knock sensor faults, transmission
+            adapt values, the works.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-display text-lg font-bold uppercase tracking-wide text-maaw-red">{site.warranty}</h3>
+          <p class="mt-2 text-base leading-relaxed">
+            Standard on every repair. If anything fails inside the warranty window, we make it right.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-display text-lg font-bold uppercase tracking-wide text-maaw-red">Straight talk on repairs</h3>
+          <p class="mt-2 text-base leading-relaxed">
+            We tell you what needs to happen now, what can wait, and what isn't worth fixing. The
+            referrals didn't come from upsells.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ReviewsBlock />
+
+  <HoursAndDirections />
+
+  <section class="bg-maaw-white">
+    <div class="mx-auto max-w-3xl px-4 py-16 text-center">
+      <h2 class="font-display text-3xl font-bold uppercase tracking-wide">Ready to schedule your Hyundai?</h2>
+      <div class="mt-8 flex justify-center">
+        <BookingCTA />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

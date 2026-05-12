@@ -1,0 +1,85 @@
+---
+/**
+ * ReviewsBlock — surfaces the 90+ five-star reviews as social proof.
+ *
+ * For now this renders a static aggregate plus links out to the canonical
+ * review platforms (Google, Yelp, Facebook). When we have a feed of individual
+ * reviews to pull, this is where the carousel/grid will live.
+ */
+import { site } from "~/config/site";
+
+interface Props {
+  variant?: "compact" | "full";
+}
+
+const { variant = "compact" } = Astro.props;
+---
+
+<section class="bg-maaw-gray-100">
+  <div class="mx-auto max-w-6xl px-4 py-16">
+    <div class="grid items-start gap-10 md:grid-cols-2">
+      <div>
+        <p class="font-display text-sm font-medium uppercase tracking-widest text-maaw-red">
+          The neighborhood verdict
+        </p>
+        <h2 class="font-display mt-3 text-4xl font-bold uppercase tracking-wide">
+          {site.reviewCount}+ Five-Star Reviews
+        </h2>
+        <p class="mt-4 text-lg leading-relaxed">
+          Most of our work comes from referrals. After {new Date().getFullYear() - site.established} years
+          in Rockville, our customers have been generous enough to write down why.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a
+            href={site.social.yelp}
+            rel="noopener"
+            class="font-display inline-flex items-center justify-center border-2 border-maaw-black px-5 py-3 text-sm font-bold uppercase tracking-wide hover:bg-maaw-black hover:text-maaw-white"
+          >
+            Read on Yelp
+          </a>
+          <a
+            href={site.social.facebook}
+            rel="noopener"
+            class="font-display inline-flex items-center justify-center border-2 border-maaw-black px-5 py-3 text-sm font-bold uppercase tracking-wide hover:bg-maaw-black hover:text-maaw-white"
+          >
+            Read on Facebook
+          </a>
+        </div>
+      </div>
+
+      {variant === "full" && (
+        <div class="grid gap-4">
+          {/* Placeholder review cards — swap with real pulled reviews once we wire up a feed. */}
+          {[
+            {
+              quote: "Honest, fast, and they explained exactly what was wrong without trying to upsell me on things I didn't need.",
+              author: "Long-time customer",
+            },
+            {
+              quote: "I've taken three different cars here over the years. Always fair, always done when they said it would be.",
+              author: "Rockville neighbor",
+            },
+            {
+              quote: "The dealership wanted twice as much for the same repair. MAAW used factory parts and stood behind the work.",
+              author: "Mercedes-Benz owner",
+            },
+          ].map((r) => (
+            <blockquote class="border-l-4 border-maaw-red bg-maaw-white p-5 text-base leading-relaxed">
+              <p>"{r.quote}"</p>
+              <footer class="mt-2 text-sm uppercase tracking-wide text-maaw-black/70">— {r.author}</footer>
+            </blockquote>
+          ))}
+        </div>
+      )}
+
+      {variant === "compact" && (
+        <div class="flex h-full flex-col justify-center bg-maaw-white p-8">
+          <p class="font-display text-6xl font-bold text-maaw-red">★★★★★</p>
+          <p class="mt-4 text-lg">
+            Average rating across {site.reviewCount}+ verified reviews on Google, Yelp, and Facebook.
+          </p>
+        </div>
+      )}
+    </div>
+  </div>
+</section>
