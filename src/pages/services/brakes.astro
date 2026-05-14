@@ -1,0 +1,79 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import BookingCTA from "~/components/BookingCTA.astro";
+import ReviewsBlock from "~/components/ReviewsBlock.astro";
+import HoursAndDirections from "~/components/HoursAndDirections.astro";
+import { site } from "~/config/site";
+---
+
+<BaseLayout
+  title="Brake Repair in Rockville, MD"
+  description={`Brake pads, rotors, calipers, and brake fluid flush at ${site.name}. ASE-certified, ${site.warranty.toLowerCase()}, free brake inspection with every visit.`}
+>
+  <section class="bg-maaw-white">
+    <div class="mx-auto max-w-6xl px-4 py-16 md:py-24">
+      <p class="font-display text-sm font-medium uppercase tracking-widest text-maaw-red">
+        Brake Repair • Rockville, MD
+      </p>
+      <h1 class="font-display mt-3 text-4xl font-bold uppercase tracking-wide md:text-5xl">
+        Brake Repair Done Right — and Done in a Day
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed">
+        Pads, rotors, calipers, hardware, fluid. We don't just slap pads on worn rotors and hope.
+        Every brake job at MAAW gets a real measurement and an honest answer about what needs to
+        be replaced — and what doesn't.
+      </p>
+      <div class="mt-8">
+        <BookingCTA />
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-maaw-gray-200 bg-maaw-gray-100">
+    <div class="mx-auto max-w-6xl px-4 py-12">
+      <h2 class="font-display text-2xl font-bold uppercase tracking-wide">What we replace and inspect</h2>
+      <ul class="mt-6 grid gap-3 text-base md:grid-cols-2">
+        <li class="border-l-4 border-maaw-red pl-4">Front and rear brake pads</li>
+        <li class="border-l-4 border-maaw-red pl-4">Rotors — measured, machined when in spec, replaced when not</li>
+        <li class="border-l-4 border-maaw-red pl-4">Brake calipers and slide pins</li>
+        <li class="border-l-4 border-maaw-red pl-4">Brake fluid flush (DOT 3, DOT 4, DOT 5.1)</li>
+        <li class="border-l-4 border-maaw-red pl-4">Brake hoses and hard lines</li>
+        <li class="border-l-4 border-maaw-red pl-4">Master cylinder diagnosis</li>
+        <li class="border-l-4 border-maaw-red pl-4">ABS module faults</li>
+        <li class="border-l-4 border-maaw-red pl-4">Parking brake adjustment</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-maaw-white">
+    <div class="mx-auto max-w-6xl px-4 py-16">
+      <h2 class="font-display text-3xl font-bold uppercase tracking-wide">When to come in</h2>
+      <ul class="mt-6 grid gap-3 text-base md:grid-cols-2">
+        <li class="border-l-4 border-maaw-red pl-4">Squealing or grinding when you brake</li>
+        <li class="border-l-4 border-maaw-red pl-4">Pedal feels soft, low, or pulses under your foot</li>
+        <li class="border-l-4 border-maaw-red pl-4">Steering wheel shakes when slowing from highway speeds</li>
+        <li class="border-l-4 border-maaw-red pl-4">Vehicle pulls to one side when braking</li>
+        <li class="border-l-4 border-maaw-red pl-4">Brake or ABS warning light is on</li>
+        <li class="border-l-4 border-maaw-red pl-4">Stopping distance feels longer than usual</li>
+      </ul>
+      <p class="mt-8 text-base leading-relaxed">
+        Brake noise is rarely cosmetic — it usually means something is metal-on-metal or close to it.
+        Catching it before the rotor is destroyed is the difference between a $300 brake job and a
+        $700 one.
+      </p>
+    </div>
+  </section>
+
+  <ReviewsBlock />
+  <HoursAndDirections />
+
+  <section class="bg-maaw-white">
+    <div class="mx-auto max-w-3xl px-4 py-16 text-center">
+      <h2 class="font-display text-3xl font-bold uppercase tracking-wide">Ready to schedule a brake inspection?</h2>
+      <p class="mt-4 text-lg">Free with any service. Honest answer in under an hour.</p>
+      <div class="mt-8 flex justify-center">
+        <BookingCTA />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,77 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import BookingCTA from "~/components/BookingCTA.astro";
+import ReviewsBlock from "~/components/ReviewsBlock.astro";
+import HoursAndDirections from "~/components/HoursAndDirections.astro";
+import { site } from "~/config/site";
+---
+
+<BaseLayout
+  title="General Auto Repair in Rockville, MD"
+  description={`General auto repair, diagnostics, and maintenance at ${site.name}. ASE-certified, family-owned since 1995. ${site.warranty}.`}
+>
+  <section class="bg-maaw-white">
+    <div class="mx-auto max-w-6xl px-4 py-16 md:py-24">
+      <p class="font-display text-sm font-medium uppercase tracking-widest text-maaw-red">
+        General Auto Repair • Rockville, MD
+      </p>
+      <h1 class="font-display mt-3 text-4xl font-bold uppercase tracking-wide md:text-5xl">
+        Find the cause, not just the code
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed">
+        Check engine light, weird noise, vibration, drivability issue you can't quite describe — bring
+        it in. We diagnose what's actually wrong before quoting the repair, and we tell you whether it
+        needs to be fixed today or whether it can wait.
+      </p>
+      <div class="mt-8">
+        <BookingCTA />
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-maaw-gray-200 bg-maaw-gray-100">
+    <div class="mx-auto max-w-6xl px-4 py-12">
+      <h2 class="font-display text-2xl font-bold uppercase tracking-wide">What "general repair" actually covers</h2>
+      <ul class="mt-6 grid gap-3 text-base md:grid-cols-2">
+        <li class="border-l-4 border-maaw-red pl-4">Check engine light diagnosis</li>
+        <li class="border-l-4 border-maaw-red pl-4">Drivability issues — stalling, hesitation, rough idle</li>
+        <li class="border-l-4 border-maaw-red pl-4">Noise diagnosis — clicks, knocks, grinds, whines</li>
+        <li class="border-l-4 border-maaw-red pl-4">Cooling system — overheating, coolant leaks, water pump, thermostat</li>
+        <li class="border-l-4 border-maaw-red pl-4">Electrical — battery, alternator, starter, parasitic draw</li>
+        <li class="border-l-4 border-maaw-red pl-4">Belts, hoses, pulleys, tensioners</li>
+        <li class="border-l-4 border-maaw-red pl-4">Engine and transmission mounts</li>
+        <li class="border-l-4 border-maaw-red pl-4">Power steering and steering rack</li>
+        <li class="border-l-4 border-maaw-red pl-4">Suspension — struts, shocks, control arms, bushings</li>
+        <li class="border-l-4 border-maaw-red pl-4">Exhaust — catalytic converter, muffler, O₂ sensors</li>
+        <li class="border-l-4 border-maaw-red pl-4">Fuel system — pumps, injectors, fuel filters</li>
+        <li class="border-l-4 border-maaw-red pl-4">Pre-purchase inspections for used cars</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-maaw-white">
+    <div class="mx-auto max-w-6xl px-4 py-16">
+      <h2 class="font-display text-3xl font-bold uppercase tracking-wide">How a diagnostic visit works at MAAW</h2>
+      <ol class="mt-6 list-decimal space-y-3 pl-5 text-base leading-relaxed">
+        <li>You describe the symptom. We listen and ask follow-ups — when it happens, what makes it better or worse, how long it's been doing it.</li>
+        <li>We hook the vehicle up to factory-grade scan tools — not just a generic OBD-II reader. We pull live data, freeze-frame data, and module-specific codes the dealer reads.</li>
+        <li>We road-test if needed.</li>
+        <li>We call you with the actual cause and a written estimate before any repair work starts.</li>
+        <li>You decide what to fix and when.</li>
+      </ol>
+    </div>
+  </section>
+
+  <ReviewsBlock />
+  <HoursAndDirections />
+
+  <section class="bg-maaw-white">
+    <div class="mx-auto max-w-3xl px-4 py-16 text-center">
+      <h2 class="font-display text-3xl font-bold uppercase tracking-wide">Something feel off with your car?</h2>
+      <p class="mt-4 text-lg">Bring it in. We'll find the cause.</p>
+      <div class="mt-8 flex justify-center">
+        <BookingCTA />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

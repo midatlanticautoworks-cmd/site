@@ -1,0 +1,76 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import BookingCTA from "~/components/BookingCTA.astro";
+import ReviewsBlock from "~/components/ReviewsBlock.astro";
+import HoursAndDirections from "~/components/HoursAndDirections.astro";
+import { site } from "~/config/site";
+---
+
+<BaseLayout
+  title="Maryland State Inspection in Rockville, MD"
+  description={`Maryland Safety Inspection at ${site.name}. Required for vehicle registration transfer. State-licensed inspector on site.`}
+>
+  <section class="bg-maaw-white">
+    <div class="mx-auto max-w-6xl px-4 py-16 md:py-24">
+      <p class="font-display text-sm font-medium uppercase tracking-widest text-maaw-red">
+        Maryland State Inspection • Rockville, MD
+      </p>
+      <h1 class="font-display mt-3 text-4xl font-bold uppercase tracking-wide md:text-5xl">
+        Maryland Safety Inspection — In and out the same day
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed">
+        Maryland requires a Safety Inspection any time a vehicle is sold, transferred, or registered
+        in the state for the first time. We're a licensed inspection station and can usually get you
+        in within a day or two of calling.
+      </p>
+      <div class="mt-8">
+        <BookingCTA />
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-maaw-gray-200 bg-maaw-gray-100">
+    <div class="mx-auto max-w-6xl px-4 py-12">
+      <h2 class="font-display text-2xl font-bold uppercase tracking-wide">What gets inspected</h2>
+      <ul class="mt-6 grid gap-3 text-base md:grid-cols-2">
+        <li class="border-l-4 border-maaw-red pl-4">Brakes — pads, rotors, lines, parking brake</li>
+        <li class="border-l-4 border-maaw-red pl-4">Steering and suspension components</li>
+        <li class="border-l-4 border-maaw-red pl-4">Tires — tread depth, condition, sidewall</li>
+        <li class="border-l-4 border-maaw-red pl-4">Lights — headlights, taillights, signals, brake lights</li>
+        <li class="border-l-4 border-maaw-red pl-4">Glass and wipers</li>
+        <li class="border-l-4 border-maaw-red pl-4">Mirrors and visibility</li>
+        <li class="border-l-4 border-maaw-red pl-4">Frame, body, exhaust system</li>
+        <li class="border-l-4 border-maaw-red pl-4">Seat belts and safety systems</li>
+        <li class="border-l-4 border-maaw-red pl-4">Fuel system integrity</li>
+        <li class="border-l-4 border-maaw-red pl-4">VIN verification</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-maaw-white">
+    <div class="mx-auto max-w-6xl px-4 py-16">
+      <h2 class="font-display text-3xl font-bold uppercase tracking-wide">If something fails</h2>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed">
+        We'll show you what failed and why. You can have us fix it and re-inspect, or take the
+        certificate to another shop. Either way, no upsells, no surprise add-ons.
+      </p>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed">
+        Maryland gives you a window to fix and re-inspect — we'll explain the timing so you don't
+        get caught between the inspection and the MVA deadline.
+      </p>
+    </div>
+  </section>
+
+  <ReviewsBlock />
+  <HoursAndDirections />
+
+  <section class="bg-maaw-white">
+    <div class="mx-auto max-w-3xl px-4 py-16 text-center">
+      <h2 class="font-display text-3xl font-bold uppercase tracking-wide">Need a Maryland State Inspection?</h2>
+      <p class="mt-4 text-lg">Call ahead — we'll get you on the calendar.</p>
+      <div class="mt-8 flex justify-center">
+        <BookingCTA />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
